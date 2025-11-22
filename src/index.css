@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 193 95% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-glow: 193 95% 68%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 193 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 193 95% 55%;
+
+    --radius: 0.75rem;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(193, 95%, 55%), hsl(220, 95%, 65%));
+    --gradient-dark: linear-gradient(135deg, hsl(217, 40%, 12%), hsl(230, 40%, 8%));
+    --shadow-glow: 0 0 40px hsl(193 95% 55% / 0.3);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.2);
+  }
+
+  .dark {
+    --background: 217 40% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 217 35% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217 40% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 193 95% 55%;
+    --primary-foreground: 0 0% 100%;
+    
+    --primary-glow: 193 95% 68%;
+
+    --secondary: 217 32% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 193 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 20%;
+    --input: 217 32% 17%;
+    --ring: 193 95% 55%;
+    
+    --gradient-primary: linear-gradient(135deg, hsl(193, 95%, 55%), hsl(220, 95%, 65%));
+    --gradient-dark: linear-gradient(135deg, hsl(217, 40%, 12%), hsl(230, 40%, 8%));
+    --shadow-glow: 0 0 40px hsl(193 95% 55% / 0.3);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-card/50 backdrop-blur-lg border border-border/50;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-glow;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[0_0_30px_hsl(var(--primary)/0.3)];
+  }
+}
